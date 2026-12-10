@@ -1,3 +1,5 @@
+// Showing that something does *not* change takes a real pause; there is no event to wait for.
+/* eslint-disable playwright/no-wait-for-timeout */
 import { expect, test, type Page } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
@@ -36,7 +38,7 @@ test('streams progressively and can be stopped', async ({ page }) => {
   await expect(answer).toContainText('Stopped.');
   const length = (await answer.innerText()).length;
   await page.waitForTimeout(300);
-  expect((await answer.innerText()).length).toBe(length);
+  expect(await answer.innerText()).toHaveLength(length);
 });
 
 test('follows the stream, but leaves you alone after you scroll up', async ({ page }) => {

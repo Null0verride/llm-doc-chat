@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useState, type KeyboardEvent, type SubmitEvent } from 'react';
 
 interface Props {
   streaming: boolean;
@@ -9,7 +9,7 @@ interface Props {
 export function Composer({ streaming, onSend, onStop }: Props) {
   const [draft, setDraft] = useState('');
 
-  function submit(event?: FormEvent) {
+  function submit(event?: SubmitEvent) {
     event?.preventDefault();
     if (streaming || !draft.trim()) return;
     onSend(draft);

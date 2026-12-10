@@ -15,11 +15,13 @@ export function MessageList({ messages, onRetry }: { messages: Message[]; onRetr
   const lastTop = useRef(0);
   const [away, setAway] = useState(false);
 
+  // This app doesn't use React Compiler, and nothing memoized receives the virtualizer's functions.
+  // eslint-disable-next-line react-hooks/incompatible-library
   const virtualizer = useVirtualizer({
     count: messages.length,
     getScrollElement: () => scroller.current,
     estimateSize: () => 96,
-    getItemKey: (index) => messages[index]!.id,
+    getItemKey: (index) => messages[index]?.id ?? index,
     overscan: 6,
     useFlushSync: false,
   });
@@ -55,11 +57,14 @@ export function MessageList({ messages, onRetry }: { messages: Message[]; onRetr
 
   return (
     <div className="list-wrap">
+      {/* A scrolling region has to be focusable so that keyboard users can scroll it. */}
+      {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex */}
       <div className="scroller" ref={scroller} onScroll={onScroll} data-testid="scroller" tabIndex={0}>
         {messages.length === 0 && <p className="empty">Ask a question, or add a document and ask about it.</p>}
         <div role="log" aria-label="Conversation" aria-live="off" className="canvas" style={{ height }}>
           {virtualizer.getVirtualItems().map((item) => {
-            const message = messages[item.index]!;
+            const message = messages[item.index];
+            if (!message) return null;
             const last = item.index === messages.length - 1;
             return (
               <div

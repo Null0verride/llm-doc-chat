@@ -21,7 +21,12 @@ async function start(t: TestContext, model: Model) {
 }
 
 const post = (url: string, body: unknown, type = 'application/json', signal?: AbortSignal) =>
-  fetch(`${url}/api/chat`, { method: 'POST', headers: { 'content-type': type }, body: JSON.stringify(body), signal });
+  fetch(`${url}/api/chat`, {
+    method: 'POST',
+    headers: { 'content-type': type },
+    body: JSON.stringify(body),
+    signal: signal ?? null,
+  });
 
 async function events(response: Response) {
   const all = [];
@@ -73,7 +78,7 @@ test('aborts the model when the browser disconnects', async (t) => {
   const url = await start(t, async function* (_request, signal) {
     signal.addEventListener('abort', () => aborted());
     yield 'first';
-    await new Promise((_resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason)));
+    await new Promise((_resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason as Error)));
   });
   const controller = new AbortController();
   const response = await post(url, valid, 'application/json', controller.signal);
@@ -110,7 +115,8 @@ function fakeClaude(stopReason: string, status = 200) {
     apiKey: 'test-key',
     maxRetries: 0,
     fetch: async (_url, init) => {
-      sent.push({ body: JSON.parse(String(init!.body)), headers: new Headers(init!.headers) });
+      const body = JSON.parse(init!.body as string) as Record<string, unknown>;
+      sent.push({ body, headers: new Headers(init!.headers) });
       return status === 200
         ? new Response(sse, { headers: { 'content-type': 'text/event-stream' } })
         : Response.json({ type: 'error', error: { type: 'x', message: 'x' } }, { status });

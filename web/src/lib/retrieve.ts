@@ -69,7 +69,8 @@ export function retrieve(question: string, docs: Doc[], limit = 4): Passage[] {
     let score = 0;
     for (const term of terms) {
       const count = p.words.filter((word) => word === term).length;
-      if (count) score += (idf.get(term)! * count * 2.2) / (count + 1.2 * (0.25 + (0.75 * p.words.length) / average));
+      if (count)
+        score += ((idf.get(term) ?? 0) * count * 2.2) / (count + 1.2 * (0.25 + (0.75 * p.words.length) / average));
     }
     return { ...p, score };
   });

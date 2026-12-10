@@ -9,3 +9,6 @@ export interface ChatProvider {
   label: string;
   stream(request: ChatRequest, signal: AbortSignal): AsyncIterable<string>;
 }
+
+/** At least one, so there is always a model to select. */
+export type Providers = [ChatProvider, ...ChatProvider[]];

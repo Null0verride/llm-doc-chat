@@ -3,11 +3,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from '../../web/src/App.tsx';
 import { createMockProvider } from '../../web/src/providers/mock.ts';
-import type { ChatProvider } from '../../web/src/providers/types.ts';
+import type { ChatProvider, Providers } from '../../web/src/providers/types.ts';
 
 const mock = createMockProvider({ delayMs: 0 });
 
-function setup(providers: ChatProvider[] = [mock]) {
+function setup(providers: Providers = [mock]) {
   const user = userEvent.setup();
   render(<App providers={providers} />);
   const ask = (text: string) => user.type(screen.getByRole('textbox', { name: 'Message' }), `${text}{Enter}`);
@@ -31,7 +31,7 @@ describe('chat', () => {
       async *stream(_request, signal) {
         signalled = signal;
         yield 'partial answer';
-        await new Promise((_resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason)));
+        await new Promise((_resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason as Error)));
       },
     };
     const { user, ask } = setup([stuck]);
@@ -64,7 +64,7 @@ describe('chat', () => {
     const { ask } = setup([hostile]);
     await ask('hi');
     expect(await screen.findByText('bold')).toBeInTheDocument();
-    expect(document.querySelector('img')).toBeNull();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
   });
 
   it('only renders the messages near the viewport', async () => {

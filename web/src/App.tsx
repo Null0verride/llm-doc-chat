@@ -6,12 +6,12 @@ import { useChat } from './hooks/useChat.ts';
 import { chunk, type Doc } from './lib/retrieve.ts';
 import { sampleConversation } from './lib/sample.ts';
 import { isDemo, providers as defaultProviders } from './providers/index.ts';
-import type { ChatProvider } from './providers/types.ts';
+import type { Providers } from './providers/types.ts';
 
-export function App({ providers = defaultProviders }: { providers?: ChatProvider[] }) {
-  const [providerId, setProviderId] = useState(providers[0]!.id);
+export function App({ providers = defaultProviders }: { providers?: Providers }) {
+  const [providerId, setProviderId] = useState(providers[0].id);
   const [docs, setDocs] = useState<Doc[]>([]);
-  const provider = providers.find((p) => p.id === providerId) ?? providers[0]!;
+  const provider = providers.find((p) => p.id === providerId) ?? providers[0];
   const { messages, streaming, send, retry, stop, reset } = useChat(provider, docs);
 
   const last = messages.at(-1);

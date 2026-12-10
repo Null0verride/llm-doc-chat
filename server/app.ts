@@ -27,18 +27,31 @@ function reply(res: ServerResponse, status: number, body: object) {
 }
 
 export function createApp(model: Model) {
-  return createServer(async (req, res) => {
+  async function handle(req: IncomingMessage, res: ServerResponse) {
     // This server spends your API credit, so it only answers requests addressed to this machine
     // (blocks DNS rebinding) and only JSON (another website can't send that without a CORS preflight).
-    if (!LOCAL_HOST.test(req.headers.host ?? '')) return reply(res, 403, { error: 'forbidden' });
-    if (req.method === 'GET' && req.url === '/api/health') return reply(res, 200, { ok: true });
-    if (req.method !== 'POST' || req.url !== '/api/chat') return reply(res, 404, { error: 'not found' });
+    if (!LOCAL_HOST.test(req.headers.host ?? '')) {
+      reply(res, 403, { error: 'forbidden' });
+      return;
+    }
+    if (req.method === 'GET' && req.url === '/api/health') {
+      reply(res, 200, { ok: true });
+      return;
+    }
+    if (req.method !== 'POST' || req.url !== '/api/chat') {
+      reply(res, 404, { error: 'not found' });
+      return;
+    }
     if (!req.headers['content-type']?.startsWith('application/json')) {
-      return reply(res, 415, { error: 'send application/json' });
+      reply(res, 415, { error: 'send application/json' });
+      return;
     }
 
     const request = parseChatRequest(await readJson(req).catch(() => null));
-    if (!request) return reply(res, 400, { error: 'invalid request' });
+    if (!request) {
+      reply(res, 400, { error: 'invalid request' });
+      return;
+    }
 
     // Stop paying for an answer nobody is waiting for.
     const controller = new AbortController();
@@ -56,5 +69,12 @@ export function createApp(model: Model) {
       send({ type: 'error', message: error instanceof ModelError ? error.message : 'The model request failed.' });
     }
     res.end();
+  }
+
+  return createServer((req, res) => {
+    handle(req, res).catch((error: unknown) => {
+      console.error(error);
+      res.destroy();
+    });
   });
 }

@@ -35,7 +35,7 @@ export function DocumentPanel({ docs, onAdd, onRemove }: Props) {
       <h2>Documents</h2>
       <label className="file">
         Upload .txt or .md
-        <input type="file" accept=".txt,.md,.markdown" multiple onChange={onFiles} />
+        <input type="file" accept=".txt,.md,.markdown" multiple onChange={(e) => void onFiles(e)} />
       </label>
       <textarea
         aria-label="Paste text"

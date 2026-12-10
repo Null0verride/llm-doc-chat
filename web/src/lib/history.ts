@@ -8,8 +8,8 @@ export function trimHistory(turns: ChatTurn[], maxTurns = 40, maxChars = 60_000)
   const kept: ChatTurn[] = [];
   let chars = 0;
   for (let i = turns.length - 1; i >= 0 && kept.length < maxTurns; i--) {
-    const turn = turns[i]!;
-    if (!turn.content) continue;
+    const turn = turns[i];
+    if (!turn?.content) continue;
     chars += turn.content.length;
     if (kept.length > 0 && chars > maxChars) break;
     kept.unshift({ role: turn.role, content: turn.content });

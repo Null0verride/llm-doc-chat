@@ -17,7 +17,7 @@ Streaming LLM chat and document Q&A, built with React 19 and TypeScript. It runs
 
 ## Run it
 
-Needs Node 22.18 or newer.
+Needs Node 24 or newer.
 
 ```bash
 npm install

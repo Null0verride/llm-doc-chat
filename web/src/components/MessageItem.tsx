@@ -20,7 +20,13 @@ export const MessageItem = memo(function MessageItem({ message, canRetry, onRetr
         // emit an image URL that sends data to another server as soon as it renders.
         <Markdown
           disallowedElements={['img']}
-          components={{ a: ({ node: _node, ...props }) => <a {...props} target="_blank" rel="noreferrer" /> }}
+          components={{
+            a: ({ node: _node, children, ...props }) => (
+              <a {...props} target="_blank" rel="noreferrer">
+                {children}
+              </a>
+            ),
+          }}
         >
           {content}
         </Markdown>
