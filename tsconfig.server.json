@@ -1,0 +1,19 @@
+{
+  // Server, scripts and Node-side tests. Node runs these .ts files directly by stripping the types,
+  // so only erasable syntax is allowed.
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noUnusedLocals": true,
+    "skipLibCheck": true
+  },
+  "include": ["server", "scripts", "shared", "test/unit", "test/e2e", "playwright.config.ts"]
+}
