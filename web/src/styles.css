@@ -221,3 +221,11 @@ main {
     max-height: 28dvh;
   }
 }
+.demo {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.demo a {
+  color: var(--accent);
+}

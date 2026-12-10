@@ -12,6 +12,7 @@
     "dev:web": "vite",
     "server": "node --env-file-if-exists=.env server/index.ts",
     "build": "vite build",
+    "build:demo": "VITE_DEMO=true vite build",
     "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.server.json",
     "lint": "eslint .",
     "format": "prettier --write .",

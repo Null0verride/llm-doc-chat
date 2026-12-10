@@ -5,7 +5,7 @@ import { MessageList } from './components/MessageList.tsx';
 import { useChat } from './hooks/useChat.ts';
 import { chunk, type Doc } from './lib/retrieve.ts';
 import { sampleConversation } from './lib/sample.ts';
-import { providers as defaultProviders } from './providers/index.ts';
+import { isDemo, providers as defaultProviders } from './providers/index.ts';
 import type { ChatProvider } from './providers/types.ts';
 
 export function App({ providers = defaultProviders }: { providers?: ChatProvider[] }) {
@@ -21,6 +21,12 @@ export function App({ providers = defaultProviders }: { providers?: ChatProvider
     <div className="app">
       <header>
         <h1>Doc Chat</h1>
+        {isDemo && (
+          <p className="demo">
+            Demo with a mock model.{' '}
+            <a href="https://github.com/Null0verride/llm-doc-chat#using-claude">Run it locally to use Claude.</a>
+          </p>
+        )}
         <label>
           Model{' '}
           <select value={providerId} onChange={(e) => setProviderId(e.target.value)} disabled={streaming}>

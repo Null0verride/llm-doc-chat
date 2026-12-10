@@ -4,6 +4,8 @@
 
 Streaming LLM chat and document Q&A, built with React 19 and TypeScript. It runs with no API key: the default model is a deterministic mock in the browser. Switch to Claude through a small local server when you want real answers.
 
+**[Try the live demo](https://null0verride.github.io/llm-doc-chat/)** (mock model, so nothing you add leaves your browser).
+
 ![Doc Chat answering questions about an uploaded handbook](docs/screenshot.png)
 
 ## What it does
